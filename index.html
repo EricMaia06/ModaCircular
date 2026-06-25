@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moda Circular — Brechó Sustentável</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     TOAST CONTAINER
+============================================================ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="navbar" id="navbar" style="display:none">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#" data-page="home">
+      <!-- Leaf SVG icon -->
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+      </svg>
+      Moda Circular
+    </a>
+
+    <div class="nav-search" id="nav-search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" placeholder="Buscar peças…" id="global-search" autocomplete="off" />
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-icon-btn" data-page="catalog" title="Catálogo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" data-page="favorites" title="Favoritos" id="nav-fav-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span class="nav-badge" id="fav-count" style="display:none">0</span>
+      </button>
+      <button class="nav-icon-btn" data-page="chat" title="Mensagens">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn theme-toggle" title="Alternar tema" id="theme-btn">
+        <svg id="theme-icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg id="theme-icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <div class="nav-avatar-wrap" id="nav-avatar-wrap">
+        <img class="nav-avatar" id="nav-avatar" src="" alt="Perfil" data-page="profile" />
+        <div class="nav-dropdown" id="nav-dropdown">
+          <button data-page="profile">Meu Perfil</button>
+          <button data-page="my-products">Meus Produtos</button>
+          <button data-page="new-product">Anunciar Peça</button>
+          <button id="admin-link" data-page="admin" style="display:none">Painel Admin</button>
+          <button data-page="about">Sobre o Projeto</button>
+          <hr/>
+          <button id="logout-btn">Sair</button>
+        </div>
+      </div>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="nav-mobile-menu" id="nav-mobile-menu">
+    <button data-page="home">Início</button>
+    <button data-page="catalog">Catálogo</button>
+    <button data-page="favorites">Favoritos</button>
+    <button data-page="chat">Mensagens</button>
+    <button data-page="my-products">Meus Produtos</button>
+    <button data-page="new-product">Anunciar Peça</button>
+    <button data-page="profile">Perfil</button>
+    <button data-page="about">Sobre</button>
+    <button id="logout-btn-mobile">Sair</button>
+  </div>
+</nav>
+
+<!-- ============================================================
+     PAGES WRAPPER
+============================================================ -->
+<main id="app">
+
+  <!-- ── PAGE: LOGIN ─────────────────────────────────────────── -->
+  <section class="page" id="page-login">
+    <div class="auth-split">
+      <div class="auth-hero">
+        <div class="auth-hero-content">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <h1>Moda Circular</h1>
+          <p>Dê nova vida às suas roupas e contribua para um planeta mais sustentável.</p>
+          <div class="auth-stats">
+            <div><strong id="stat-users">—</strong><span>usuários</span></div>
+            <div><strong id="stat-products">—</strong><span>peças</span></div>
+            <div><strong id="stat-favs">—</strong><span>favoritos</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-card">
+          <h2>Entrar</h2>
+          <p class="auth-sub">Bem-vindo de volta!</p>
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="login-email" placeholder="seu@email.com" />
+          </div>
+          <div class="form-group">
+            <label>Senha</label>
+            <div class="input-icon-wrap">
+              <input type="password" id="login-password" placeholder="••••••••" />
+              <button class="toggle-pass" data-target="login-password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button class="btn-link" id="forgot-link">Esqueci minha senha</button>
+          <button class="btn-primary btn-full" id="login-btn">Entrar</button>
+          <p class="auth-switch">Não tem conta? <button class="btn-link" data-page="register">Cadastrar-se</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: REGISTER ──────────────────────────────────────── -->
+  <section class="page" id="page-register">
+    <div class="auth-split">
+      <div class="auth-hero">
+        <div class="auth-hero-content">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+          <h1>Junte-se ao movimento</h1>
+          <p>Mais de 500 peças encontraram novos lares. A sua pode ser a próxima.</p>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-card">
+          <h2>Criar conta</h2>
+          <p class="auth-sub">Gratuito e sem complicações.</p>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome completo</label>
+              <input type="text" id="reg-name" placeholder="Maria Silva" />
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" id="reg-email" placeholder="seu@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Senha</label>
+              <div class="input-icon-wrap">
+                <input type="password" id="reg-password" placeholder="Mínimo 6 caracteres" />
+                <button class="toggle-pass" data-target="reg-password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Confirmar senha</label>
+              <div class="input-icon-wrap">
+                <input type="password" id="reg-password2" placeholder="Repita a senha" />
+                <button class="toggle-pass" data-target="reg-password2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary btn-full" id="register-btn">Criar conta</button>
+          <p class="auth-switch">Já tem conta? <button class="btn-link" data-page="login">Entrar</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: HOME ──────────────────────────────────────────── -->
+  <section class="page" id="page-home">
+    <!-- Hero -->
+    <div class="home-hero">
+      <div class="home-hero-text">
+        <span class="hero-eyebrow">Moda sustentável</span>
+        <h1>Cada peça conta<br/>uma história.</h1>
+        <p>Compre, venda e troque roupas usadas de qualidade. Bom para o seu bolso, ótimo para o planeta.</p>
+        <div class="hero-cta">
+          <button class="btn-primary" data-page="catalog">Explorar catálogo</button>
+          <button class="btn-outline" data-page="new-product">Anunciar peça</button>
+        </div>
+      </div>
+      <div class="home-hero-visual">
+        <div class="hero-circle">
+          <svg width="180" height="180" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="0.8" opacity="0.3">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-item"><strong id="h-stat-users">0</strong><span>Usuários ativos</span></div>
+      <div class="stat-item"><strong id="h-stat-products">0</strong><span>Peças disponíveis</span></div>
+      <div class="stat-item"><strong id="h-stat-favs">0</strong><span>Favoritos</span></div>
+      <div class="stat-item"><strong id="h-stat-reviews">0</strong><span>Avaliações</span></div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Categorias</h2>
+        <button class="btn-link" data-page="catalog">Ver tudo →</button>
+      </div>
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+
+    <!-- Featured products -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Peças em destaque</h2>
+        <button class="btn-link" data-page="catalog">Ver todas →</button>
+      </div>
+      <div class="products-grid" id="home-products-grid"></div>
+    </div>
+
+    <!-- How it works -->
+    <div class="section how-it-works">
+      <h2>Como funciona</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h3>Cadastre-se</h3>
+          <p>Crie sua conta gratuitamente em menos de um minuto.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+            </svg>
+          </div>
+          <h3>Anuncie</h3>
+          <p>Fotografe suas peças e publique seu anúncio em minutos.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3>Negocie</h3>
+          <p>Converse diretamente com o vendedor pelo chat.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3>Finalize</h3>
+          <p>Combine a entrega e avalie sua experiência.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: CATALOG ───────────────────────────────────────── -->
+  <section class="page" id="page-catalog">
+    <div class="catalog-layout">
+      <!-- Sidebar filters -->
+      <aside class="filters-sidebar" id="filters-sidebar">
+        <div class="filters-header">
+          <h3>Filtros</h3>
+          <button class="btn-link" id="clear-filters">Limpar</button>
+        </div>
+
+        <div class="filter-group">
+          <label>Categoria</label>
+          <div class="filter-chips" id="filter-categories"></div>
+        </div>
+
+        <div class="filter-group">
+          <label>Tamanho</label>
+          <div class="filter-chips" id="filter-sizes"></div>
+        </div>
+
+        <div class="filter-group">
+          <label>Preço máximo: R$<span id="price-label">500</span></label>
+          <input type="range" id="price-range" min="0" max="500" value="500" step="10" />
+        </div>
+
+        <div class="filter-group">
+          <label>Ordenar por</label>
+          <select id="sort-select">
+            <option value="date-desc">Mais recente</option>
+            <option value="date-asc">Mais antigo</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+          </select>
+        </div>
+
+        <button class="btn-primary btn-full" id="apply-filters-mobile" style="display:none">Aplicar filtros</button>
+      </aside>
+
+      <!-- Products area -->
+      <div class="catalog-main">
+        <div class="catalog-topbar">
+          <div class="catalog-search-wrap">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="catalog-search" placeholder="Buscar peças, marcas…" />
+          </div>
+          <div class="catalog-topbar-right">
+            <span id="catalog-count" class="catalog-count">0 peças</span>
+            <button class="btn-outline btn-sm" id="toggle-filters-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="10" y2="18"/>
+              </svg>
+              Filtros
+            </button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="catalog-products-grid"></div>
+        <div class="empty-state" id="catalog-empty" style="display:none">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <h3>Nenhuma peça encontrada</h3>
+          <p>Tente ajustar os filtros ou a busca.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: PRODUCT DETAIL ────────────────────────────────── -->
+  <section class="page" id="page-product-detail">
+    <div class="detail-layout">
+      <div class="detail-gallery" id="detail-gallery"></div>
+      <div class="detail-info" id="detail-info"></div>
+    </div>
+    <div class="section">
+      <h2>Avaliações do vendedor</h2>
+      <div id="detail-reviews"></div>
+      <div id="review-form-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: NEW PRODUCT ───────────────────────────────────── -->
+  <section class="page" id="page-new-product">
+    <div class="form-page-wrap">
+      <div class="form-page-header">
+        <h2 id="product-form-title">Anunciar nova peça</h2>
+        <p>Preencha os dados abaixo para publicar seu anúncio.</p>
+      </div>
+      <form class="product-form" id="product-form" onsubmit="return false">
+        <input type="hidden" id="edit-product-id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome da peça *</label>
+            <input type="text" id="p-name" placeholder="Ex: Blusa floral vintage" />
+          </div>
+          <div class="form-group">
+            <label>Marca</label>
+            <input type="text" id="p-brand" placeholder="Ex: Zara, H&M, sem marca…" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição *</label>
+          <textarea id="p-desc" rows="4" placeholder="Descreva o estado, detalhes e história da peça…"></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Categoria *</label>
+            <select id="p-category">
+              <option value="">Selecionar…</option>
+              <option>Camisetas</option><option>Calças</option><option>Vestidos</option>
+              <option>Jaquetas</option><option>Calçados</option><option>Acessórios</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tamanho *</label>
+            <select id="p-size">
+              <option value="">Selecionar…</option>
+              <option>PP</option><option>P</option><option>M</option><option>G</option>
+              <option>GG</option><option>XGG</option><option>34</option><option>36</option>
+              <option>38</option><option>40</option><option>42</option><option>44</option>
+              <option>Único</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cor</label>
+            <input type="text" id="p-color" placeholder="Ex: Azul marinho" />
+          </div>
+          <div class="form-group">
+            <label>Preço (R$) *</label>
+            <input type="number" id="p-price" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fotos (até 4 imagens — JPG, PNG ou WebP, máx. 5 MB cada)</label>
+          <div class="image-upload-area" id="image-upload-area">
+            <div class="image-slots" id="image-slots"></div>
+            <button type="button" class="add-image-btn" id="add-image-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              Fazer upload de imagem
+            </button>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="cancel-product-btn">Cancelar</button>
+          <button type="button" class="btn-primary" id="save-product-btn">Publicar anúncio</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── PAGE: MY PRODUCTS ───────────────────────────────────── -->
+  <section class="page" id="page-my-products">
+    <div class="page-inner">
+      <div class="page-header">
+        <h2>Meus produtos</h2>
+        <button class="btn-primary" data-page="new-product">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Anunciar peça
+        </button>
+      </div>
+      <div class="products-grid" id="my-products-grid"></div>
+      <div class="empty-state" id="my-products-empty" style="display:none">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+        </svg>
+        <h3>Nenhum produto ainda</h3>
+        <p>Comece anunciando sua primeira peça!</p>
+        <button class="btn-primary" data-page="new-product">Anunciar agora</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: FAVORITES ─────────────────────────────────────── -->
+  <section class="page" id="page-favorites">
+    <div class="page-inner">
+      <div class="page-header">
+        <h2>Meus favoritos</h2>
+        <span id="fav-total" class="tag-pill"></span>
+      </div>
+      <div class="products-grid" id="favorites-grid"></div>
+      <div class="empty-state" id="favorites-empty" style="display:none">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <h3>Nenhum favorito ainda</h3>
+        <p>Explore o catálogo e salve as peças que te interessam.</p>
+        <button class="btn-primary" data-page="catalog">Explorar catálogo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: PROFILE ───────────────────────────────────────── -->
+  <section class="page" id="page-profile">
+    <div class="page-inner profile-page">
+      <div class="profile-header-card" id="profile-header-card"></div>
+      <div class="profile-tabs">
+        <button class="tab-btn active" data-tab="tab-pub">Publicações</button>
+        <button class="tab-btn" data-tab="tab-reviews">Avaliações</button>
+        <button class="tab-btn" data-tab="tab-edit">Editar perfil</button>
+      </div>
+      <div class="tab-panel active" id="tab-pub">
+        <div class="products-grid" id="profile-products-grid"></div>
+      </div>
+      <div class="tab-panel" id="tab-reviews">
+        <div id="profile-reviews-list"></div>
+      </div>
+      <div class="tab-panel" id="tab-edit">
+        <form class="product-form" onsubmit="return false" id="edit-profile-form">
+          <div class="profile-avatar-edit" id="profile-avatar-edit">
+            <!-- populated by JS -->
+          </div>
+          <!-- Avatar upload area -->
+          <div class="avatar-upload-wrap" id="avatar-upload-wrap">
+            <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp" style="display:none" />
+            <button type="button" class="btn-outline btn-sm" id="avatar-upload-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+              Fazer upload de foto
+            </button>
+            <span class="helper-text" style="display:block;margin-top:4px">JPG, PNG ou WebP • Máximo 5 MB</span>
+            <div class="avatar-upload-progress" id="avatar-upload-progress" style="display:none">
+              <div class="upload-progress-bar" id="avatar-progress-bar"></div>
+              <span id="avatar-progress-label">Processando…</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nome</label>
+              <input type="text" id="edit-name" />
+            </div>
+            <div class="form-group">
+              <label>E-mail</label>
+              <input type="email" id="edit-email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Biografia</label>
+            <textarea id="edit-bio" rows="3" placeholder="Conte um pouco sobre você e seu estilo…"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nova senha (deixe em branco para manter)</label>
+              <input type="password" id="edit-password" placeholder="••••••" />
+            </div>
+            <div class="form-group">
+              <label>Confirmar nova senha</label>
+              <input type="password" id="edit-password2" placeholder="••••••" />
+            </div>
+          </div>
+          <button type="button" class="btn-primary" id="save-profile-btn">Salvar alterações</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: CHAT ──────────────────────────────────────────── -->
+  <section class="page" id="page-chat">
+    <div class="chat-layout">
+      <div class="chat-list-panel" id="chat-list-panel">
+        <div class="chat-list-header">
+          <h3>Conversas</h3>
+        </div>
+        <div id="chat-conversations"></div>
+        <div class="empty-state" id="chat-empty" style="display:none">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <p>Nenhuma conversa ainda.</p>
+        </div>
+      </div>
+      <div class="chat-window" id="chat-window">
+        <div class="chat-placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <p>Selecione uma conversa</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: ADMIN ─────────────────────────────────────────── -->
+  <section class="page" id="page-admin">
+    <div class="page-inner">
+      <div class="page-header">
+        <h2>Painel Administrativo</h2>
+        <span class="tag-pill tag-green">Admin</span>
+      </div>
+
+      <div class="admin-stats-grid" id="admin-stats-grid"></div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" data-tab="admin-tab-users">Usuários</button>
+        <button class="tab-btn" data-tab="admin-tab-products">Produtos</button>
+      </div>
+      <div class="tab-panel active" id="admin-tab-users">
+        <div class="data-table-wrap">
+          <table class="data-table" id="admin-users-table">
+            <thead>
+              <tr><th>Usuário</th><th>E-mail</th><th>Cadastro</th><th>Produtos</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="admin-users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" id="admin-tab-products">
+        <div class="data-table-wrap">
+          <table class="data-table" id="admin-products-table">
+            <thead>
+              <tr><th>Produto</th><th>Vendedor</th><th>Categoria</th><th>Preço</th><th>Data</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="admin-products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PAGE: ABOUT ─────────────────────────────────────────── -->
+  <section class="page" id="page-about">
+    <div class="about-hero">
+      <h1>Moda Circular</h1>
+      <p>Por um guarda-roupa mais consciente e um planeta mais saudável.</p>
+    </div>
+    <div class="about-content">
+      <div class="about-section">
+        <div class="about-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <h2>O problema da moda descartável</h2>
+          <p>A indústria da moda é a segunda maior poluidora do planeta. Produzimos 92 milhões de toneladas de resíduos têxteis por ano. Uma peça de roupa média é usada apenas 7 vezes antes de ser descartada. O custo ambiental dessa equação é insustentável.</p>
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="about-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </div>
+        <div>
+          <h2>O que é economia circular?</h2>
+          <p>A economia circular propõe que os produtos permaneçam em uso pelo maior tempo possível. Em vez do ciclo linear "produzir → usar → descartar", adotamos o ciclo circular "usar → cuidar → repassar → usar novamente". Cada peça que encontra um novo dono poupa recursos naturais e reduz emissões de carbono.</p>
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="about-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Nosso impacto</h2>
+          <p>Cada peça revendida na Moda Circular economiza em média 2.700 litros de água (equivalente ao consumo de 2 anos de uma pessoa), evita 3 kg de emissão de CO₂ e mantém tecidos longe dos aterros sanitários. Pequenas escolhas, grande diferença.</p>
+        </div>
+      </div>
+      <div class="about-section">
+        <div class="about-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Nossa comunidade</h2>
+          <p>A Moda Circular é construída por pessoas que acreditam que consumir menos não significa viver com menos estilo. Nossa comunidade de compradores e vendedores conscientes cresce a cada dia, provando que sustentabilidade e moda podem — e devem — caminhar juntas.</p>
+        </div>
+      </div>
+
+      <div class="about-tips">
+        <h2>Dicas para um guarda-roupa sustentável</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <span class="tip-num">01</span>
+            <h4>Compre menos, escolha melhor</h4>
+            <p>Prefira peças versáteis que combinam com várias outras no seu guarda-roupa.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">02</span>
+            <h4>Cuide das suas roupas</h4>
+            <p>Lavar em água fria, secar ao sol e guardar corretamente aumenta a vida útil das peças.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">03</span>
+            <h4>Troque, doe ou revenda</h4>
+            <p>O que não serve mais para você pode ser exatamente o que outra pessoa está procurando.</p>
+          </div>
+          <div class="tip-card">
+            <span class="tip-num">04</span>
+            <h4>Conserte antes de descartar</h4>
+            <p>Um botão faltando ou uma bainha solta não precisam ir para o lixo — procure um alfaiate.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     MODALS
+============================================================ -->
+<!-- Confirm modal -->
+<div class="modal-backdrop" id="confirm-modal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-icon">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+    <h3 id="confirm-title">Confirmar ação</h3>
+    <p id="confirm-msg">Tem certeza?</p>
+    <div class="modal-actions">
+      <button class="btn-outline" id="confirm-cancel">Cancelar</button>
+      <button class="btn-danger" id="confirm-ok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Image Upload modal -->
+<div class="modal-backdrop" id="image-upload-modal" style="display:none">
+  <div class="modal-box modal-box-upload">
+    <h3>Adicionar imagem</h3>
+    <div class="upload-drop-zone" id="upload-drop-zone">
+      <input type="file" id="upload-file-input" accept="image/jpeg,image/png,image/webp" style="display:none" />
+      <div class="upload-drop-content" id="upload-drop-content">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/>
+          <polyline points="21 15 16 10 5 21"/>
+        </svg>
+        <p><strong>Clique para selecionar</strong> ou arraste a imagem aqui</p>
+        <p class="helper-text">JPG, PNG ou WebP • Máximo 5 MB</p>
+      </div>
+      <div class="upload-preview-wrap" id="upload-preview-wrap" style="display:none">
+        <img id="upload-preview-img" src="" alt="Pré-visualização" />
+        <div class="upload-preview-info">
+          <span id="upload-file-name"></span>
+          <span id="upload-file-size"></span>
+        </div>
+        <button class="btn-link upload-change-btn" id="upload-change-btn">Escolher outra</button>
+      </div>
+    </div>
+    <div class="upload-progress" id="upload-progress" style="display:none">
+      <div class="upload-progress-bar" id="upload-progress-bar"></div>
+      <span id="upload-progress-label">Processando…</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="image-upload-cancel">Cancelar</button>
+      <button class="btn-primary" id="image-upload-ok" disabled>Adicionar imagem</button>
+    </div>
+  </div>
+</div>
+
+<!-- Forgot password modal -->
+<div class="modal-backdrop" id="forgot-modal" style="display:none">
+  <div class="modal-box">
+    <h3>Recuperar senha</h3>
+    <p>Informe seu e-mail cadastrado e enviaremos as instruções (simulado).</p>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" id="forgot-email" placeholder="seu@email.com" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" id="forgot-cancel">Cancelar</button>
+      <button class="btn-primary" id="forgot-send">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
